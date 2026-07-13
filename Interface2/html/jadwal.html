@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Santiago | Jadwal Dokter</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Santiago Admin</h2>
+        <ul>
+            <li><a href="dashboard.html">🏠 Dashboard</a></li>
+            <li><a href="pasien.html">👥 Daftar Pasien</a></li>
+            <li><a href="jadwal.html" class="active">📅 Jadwal Dokter</a></li>
+            <li><a href="laporan.html">💰 Laporan Biaya</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Klinik Santiago</h1>
+            <p>Sistem Informasi Terintegrasi Python Flask (Frontend Version)</p>
+        </header>
+
+        <section class="card">
+            <h3>Daftar Jadwal Aktif</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Waktu</th>
+                        <th>Pasien</th>
+                        <th>Dokter</th>
+                        <th>Biaya <span title="Protected (Encapsulated) attribute" style="cursor:help;">🔒</span></th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="jadwal-tbody">
+                    <tr>
+                        <td>#1</td>
+                        <td>Senin, 08:00</td>
+                        <td>Welt Young</td>
+                        <td>dr. Tirta (Umum)</td>
+                        <td>Rp 50,000</td>
+                        <td><span class="status-pill lunas">Lunas</span></td>
+                        <td>
+                            <span class="text-muted">Selesai</span>
+                            <button onclick="hapusJadwal(this, 1)" class="btn-delete">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#2</td>
+                        <td>Selasa, 08:00</td>
+                        <td>Kiana Kaslana</td>
+                        <td>dr. Tirta (Umum)</td>
+                        <td>Rp 50,000</td>
+                        <td><span class="status-pill pending">Belum Lunas</span></td>
+                        <td>
+                            <button onclick="bayar(this, 2)" class="btn-action">✅ Bayar</button>
+                            <button onclick="hapusJadwal(this, 2)" class="btn-delete">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#3</td>
+                        <td>Rabu, 08:00</td>
+                        <td>Budi Santoso</td>
+                        <td>dr. Tirta (Umum)</td>
+                        <td>Rp 50,000</td>
+                        <td><span class="status-pill pending">Belum Lunas</span></td>
+                        <td>
+                            <button onclick="bayar(this, 3)" class="btn-action">✅ Bayar</button>
+                            <button onclick="hapusJadwal(this, 3)" class="btn-delete">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#4</td>
+                        <td>Rabu, 13:00</td>
+                        <td>Siti Aminah</td>
+                        <td>dr. Lantang (Spesialis Bedah mulut)</td>
+                        <td>Rp 150,000</td>
+                        <td><span class="status-pill pending">Belum Lunas</span></td>
+                        <td>
+                            <button onclick="bayar(this, 4)" class="btn-action">✅ Bayar</button>
+                            <button onclick="hapusJadwal(this, 4)" class="btn-delete">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#5</td>
+                        <td>Kamis, 08:00</td>
+                        <td>John Doe</td>
+                        <td>dr. Tirta (Umum)</td>
+                        <td>Rp 50,000</td>
+                        <td><span class="status-pill pending">Belum Lunas</span></td>
+                        <td>
+                            <button onclick="bayar(this, 5)" class="btn-action">✅ Bayar</button>
+                            <button onclick="hapusJadwal(this, 5)" class="btn-delete">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#6</td>
+                        <td>Jumat, 08:00</td>
+                        <td>Jane Doe</td>
+                        <td>dr. Tirta (Umum)</td>
+                        <td>Rp 50,000</td>
+                        <td><span class="status-pill pending">Belum Lunas</span></td>
+                        <td>
+                            <button onclick="bayar(this, 6)" class="btn-action">✅ Bayar</button>
+                            <button onclick="hapusJadwal(this, 6)" class="btn-delete">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#7</td>
+                        <td>Jumat, 10:00</td>
+                        <td>Rudi Hermawan</td>
+                        <td>dr. Gia (Spesialis Jantung)</td>
+                        <td>Rp 300,000</td>
+                        <td><span class="status-pill pending">Belum Lunas</span></td>
+                        <td>
+                            <button onclick="bayar(this, 7)" class="btn-action">✅ Bayar</button>
+                            <button onclick="hapusJadwal(this, 7)" class="btn-delete">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Klinik Santiago | Object-Oriented Programming Project</p>
+        </footer>
+    </div>
+
+    <script>
+        // Fitur: Set Lunas (mirip j_ctrl.set_lunas)
+        function bayar(button, id) {
+            const row = button.closest('tr');
+            const statusPill = row.querySelector('.status-pill');
+            
+            statusPill.classList.remove('pending');
+            statusPill.classList.add('lunas');
+            statusPill.innerText = 'Lunas';
+            
+            // Mengubah tombol bayar jadi selesai, tetapi tetap sisakan tombol hapus
+            const tdAksi = button.closest('td');
+            tdAksi.innerHTML = '<span class="text-muted">Selesai</span> <button onclick="hapusJadwal(this, ' + id + ')" class="btn-delete">🗑️ Hapus</button>';
+            
+            alert("[SUCCESS] Pembayaran Jadwal ID " + id + " diverifikasi: LUNAS");
+        }
+
+        // Fitur: Delete Jadwal (mirip j_ctrl.delete)
+        function hapusJadwal(button, id) {
+            if(confirm("Apakah Anda yakin ingin menghapus Jadwal ID " + id + "?")) {
+                const row = button.closest('tr');
+                row.remove();
+                alert("[SUCCESS] Jadwal ID " + id + " telah dihapus.");
+            }
+        }
+    </script>
+</body>
+</html>

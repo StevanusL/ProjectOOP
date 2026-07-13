@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Santiago | Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Santiago Admin</h2>
+        <ul>
+            <li><a href="/" class="{{ 'active' if page == 'dashboard' }}">🏠 Dashboard</a></li>
+            <li><a href="/pasien" class="{{ 'active' if page == 'pasien' }}">👥 Daftar Pasien</a></li>
+            <li><a href="/jadwal" class="{{ 'active' if page == 'jadwal' }}">📅 Jadwal Dokter</a></li>
+            <li><a href="/laporan" class="{{ 'active' if page == 'laporan' }}">💰 Laporan Biaya</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Klinik Santiago</h1>
+            <p>Sistem Informasi Terintegrasi Python Flask</p>
+        </header>
+
+        {% if page == 'dashboard' or page == 'jadwal' %}
+        <section class="card">
+    <h3>Daftar Jadwal Aktif</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Waktu</th>
+                <th>Pasien</th>
+                <th>Dokter</th>
+                <th>Biaya</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in jadwal %}
+            <tr>
+                <td>#{{ item.id }}</td>
+                <td>{{ item.waktu }}</td>
+                <td>{{ item.pasien }}</td> <td>{{ item.dokter }}</td>
+                <td>Rp {{ "{:,}".format(item.biaya) }}</td>
+                <td>
+                    <span class="status-pill {{ 'lunas' if item.status == 'Lunas' else 'pending' }}">
+                        {{ item.status }}
+                    </span>
+                </td>
+                <td>
+                    {% if item.status == 'Belum Lunas' %}
+                    <a href="/bayar/{{ item.id }}" class="btn-action">✅ Bayar</a>
+                    {% endif %}
+                    <a href="/hapus_jadwal/{{ item.id }}" class="btn-action btn-delete" onclick="return confirm('Hapus jadwal ini?')">🗑️ Hapus</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+        {% endif %}
+
+        {% if page == 'dashboard' or page == 'laporan' %}
+        <section class="card">
+            <h3>Ringkasan Pendapatan (Real-Time)</h3>
+            <div class="report-container">
+                <p>Senin: <strong>Rp {{ "{:,}".format(laporan.senin) }}</strong></p>
+                <p>Selasa: <strong>Rp {{ "{:,}".format(laporan.selasa) }}</strong></p>
+                <p>Rabu: <strong>Rp {{ "{:,}".format(laporan.rabu) }}</strong></p>
+                <p>Kamis: <strong>Rp {{ "{:,}".format(laporan.kamis) }}</strong></p>
+                <p>Jumat: <strong>Rp {{ "{:,}".format(laporan.jumat) }}</strong></p>
+                <hr>
+                <p class="total">Total Mingguan: <span>Rp {{ "{:,}".format(laporan.total_minggu) }}</span></p>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if page == 'pasien' %}
+        <section class="card">
+            <h3>Database Seluruh Pasien</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Pasien</th>
+                        <th>Nama Lengkap</th>
+                        <th>Alamat</th>
+                        <th>Keluhan Utama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in semua_pasien %}
+                    <tr>
+                        <td><strong>{{ p.id_pasien }}</strong></td>
+                        <td>{{ p.nama }}</td>
+                        <td>{{ p.alamat }}</td>
+                        <td><span class="badge">{{ p.keluhan }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+        {% endif %}
+
+        <footer>
+            <p>&copy; 2026 Klinik Santiago | Object-Oriented Programming Project</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Santiago | Daftar Pasien</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Santiago Admin</h2>
+        <ul>
+            <li><a href="dashboard.html">🏠 Dashboard</a></li>
+            <li><a href="pasien.html" class="active">👥 Daftar Pasien</a></li>
+            <li><a href="jadwal.html">📅 Jadwal Dokter</a></li>
+            <li><a href="laporan.html">💰 Laporan Biaya</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Klinik Santiago</h1>
+            <p>Sistem Informasi Terintegrasi Python Flask (Frontend Version)</p>
+        </header>
+
+        <section class="card">
+            <h3>Database Seluruh Pasien</h3>
+            
+            <!-- Fitur: get_by_id(id_pasien) -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Cari ID Pasien (contoh: P01)" onkeyup="cariPasien()">
+                <button class="btn-action" onclick="cariPasien()">🔍 Cari</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Pasien <span title="Protected (Encapsulated) attribute" style="cursor:help;">🔒</span></th>
+                        <th>Nama Lengkap</th>
+                        <th>Alamat</th>
+                        <th>Keluhan Utama <span title="Protected (Encapsulated) attribute" style="cursor:help;">🔒</span></th>
+                    </tr>
+                </thead>
+                <tbody id="pasien-tbody">
+                    <tr data-id="P01">
+                        <td><strong>P01</strong></td>
+                        <td>Welt Young</td>
+                        <td>Tomohon</td>
+                        <td>
+                            <span class="badge keluhan-text">Demam</span>
+                            <button onclick="ubahKeluhan(this, 'P01')" class="btn-edit">✏️ Ubah</button>
+                        </td>
+                    </tr>
+                    <tr data-id="P02">
+                        <td><strong>P02</strong></td>
+                        <td>Kiana Kaslana</td>
+                        <td>Tondano</td>
+                        <td>
+                            <span class="badge keluhan-text">Nyeri Dada</span>
+                            <button onclick="ubahKeluhan(this, 'P02')" class="btn-edit">✏️ Ubah</button>
+                        </td>
+                    </tr>
+                    <tr data-id="P03">
+                        <td><strong>P03</strong></td>
+                        <td>Budi Santoso</td>
+                        <td>Bitung</td>
+                        <td>
+                            <span class="badge keluhan-text">Sakit Gigi</span>
+                            <button onclick="ubahKeluhan(this, 'P03')" class="btn-edit">✏️ Ubah</button>
+                        </td>
+                    </tr>
+                    <tr data-id="P04">
+                        <td><strong>P04</strong></td>
+                        <td>Siti Aminah</td>
+                        <td>Airmadidi</td>
+                        <td>
+                            <span class="badge keluhan-text">Flu</span>
+                            <button onclick="ubahKeluhan(this, 'P04')" class="btn-edit">✏️ Ubah</button>
+                        </td>
+                    </tr>
+                    <tr data-id="P05">
+                        <td><strong>P05</strong></td>
+                        <td>John Doe</td>
+                        <td>Manado</td>
+                        <td>
+                            <span class="badge keluhan-text">Check Up</span>
+                            <button onclick="ubahKeluhan(this, 'P05')" class="btn-edit">✏️ Ubah</button>
+                        </td>
+                    </tr>
+                    <tr data-id="P06">
+                        <td><strong>P06</strong></td>
+                        <td>Jane Doe</td>
+                        <td>Tomohon</td>
+                        <td>
+                            <span class="badge keluhan-text">Asma</span>
+                            <button onclick="ubahKeluhan(this, 'P06')" class="btn-edit">✏️ Ubah</button>
+                        </td>
+                    </tr>
+                    <tr data-id="P07">
+                        <td><strong>P07</strong></td>
+                        <td>Rudi Hermawan</td>
+                        <td>Minahasa</td>
+                        <td>
+                            <span class="badge keluhan-text">Pusing</span>
+                            <button onclick="ubahKeluhan(this, 'P07')" class="btn-edit">✏️ Ubah</button>
+                        </td>
+                    </tr>
+                    <tr data-id="P08">
+                        <td><strong>P08</strong></td>
+                        <td>Dewi Lestari</td>
+                        <td>Makasar</td>
+                        <td>
+                            <span class="badge keluhan-text">Alergi</span>
+                            <button onclick="ubahKeluhan(this, 'P08')" class="btn-edit">✏️ Ubah</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Klinik Santiago | Object-Oriented Programming Project</p>
+        </footer>
+    </div>
+
+    <script>
+        // Fitur: Update Keluhan (mirip p_ctrl.update_keluhan)
+        function ubahKeluhan(button, idPasien) {
+            const tr = button.closest('tr');
+            const keluhanTextSpan = tr.querySelector('.keluhan-text');
+            const keluhanLama = keluhanTextSpan.innerText;
+            
+            const keluhanBaru = prompt("Masukkan keluhan baru untuk Pasien " + idPasien + ":", keluhanLama);
+            
+            // Validasi input: mirip setter encapsulation di python "if keluhan_baru != """
+            if (keluhanBaru !== null && keluhanBaru.trim() !== "") {
+                keluhanTextSpan.innerText = keluhanBaru;
+                alert("[SUCCESS] Keluhan Pasien " + idPasien + " berhasil diupdate menjadi: " + keluhanBaru);
+            } else if(keluhanBaru !== null) {
+                alert("[ERROR] Keluhan tidak boleh kosong!");
+            }
+        }
+
+        // Fitur: get_by_id (mirip p_ctrl.get_by_id)
+        function cariPasien() {
+            const input = document.getElementById("searchInput").value.toUpperCase();
+            const table = document.getElementById("pasien-tbody");
+            const trs = table.getElementsByTagName("tr");
+
+            for (let i = 0; i < trs.length; i++) {
+                const idData = trs[i].getAttribute("data-id").toUpperCase();
+                if (idData.indexOf(input) > -1) {
+                    trs[i].style.display = "";
+                } else {
+                    trs[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
